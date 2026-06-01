@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan SDN 2 Sri Basuki</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#FFD54F,#FFEB3B);
+min-height:100vh;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+margin-top:20px;
+}
+
+h1,h2{
+text-align:center;
+color:#b8860b;
+}
+
+.sambutan{
+text-align:justify;
+line-height:1.8;
+margin-top:20px;
+}
+
+.btn{
+display:block;
+width:250px;
+margin:25px auto;
+padding:15px;
+border:none;
+background:#fbc02d;
+color:#000;
+font-weight:bold;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#f9a825;
+}
+
+.hidden{
+display:none;
+}
+
+input{
+width:100%;
+padding:15px;
+border:2px solid #fbc02d;
+border-radius:10px;
+font-size:18px;
+margin-top:15px;
+}
+
+.result{
+margin-top:20px;
+padding:20px;
+border-radius:10px;
+background:#fff8dc;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table th{
+background:#fbc02d;
+padding:10px;
+}
+
+table td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+.countdown{
+text-align:center;
+font-size:24px;
+font-weight:bold;
+color:#d35400;
+margin-top:20px;
+}
+
+.status-lulus{
+color:green;
+font-weight:bold;
+font-size:22px;
+}
+
+.status-tidak{
+color:red;
+font-weight:bold;
+font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="homePage" class="card">
+<h1>PENGUMUMAN KELULUSAN SISWA</h1>
+<h2>SDN 2 SRI BASUKI</h2>
+<h2>Tahun Ajaran 2025/2026</h2>
+
+<div class="sambutan">
+<p>
+Assalamu’alaikum Warahmatullahi Wabarakatuh.
+</p>
+
+<p>
+Puji syukur ke hadirat Allah SWT atas segala rahmat dan karunia-Nya sehingga seluruh peserta didik kelas VI SDN 2 Sri Basuki Tahun Ajaran 2025/2026 dapat menyelesaikan proses pendidikan dengan baik.
+</p>
+
+<p>
+Atas nama keluarga besar SDN 2 Sri Basuki, kami mengucapkan selamat kepada seluruh siswa yang telah mengikuti seluruh rangkaian pembelajaran. Semoga hasil yang diperoleh menjadi motivasi untuk terus belajar, berprestasi, dan menjadi generasi yang berakhlak mulia.
+</p>
+
+<p>
+Kami juga mengucapkan terima kasih kepada seluruh orang tua/wali siswa atas dukungan dan kerja samanya selama proses pendidikan berlangsung.
+</p>
+
+<p>
+Wassalamu’alaikum Warahmatullahi Wabarakatuh.
+</p>
+
+<br>
+
+<p style="text-align:right;">
+Kepala SDN 2 Sri Basuki
+</p>
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<button class="btn" onclick="showCheckPage()">
+CEK KELULUSAN
+</button>
+</div>
+
+<div id="checkPage" class="card hidden">
+<h2>CEK KELULUSAN</h2>
+
+<input type="text" id="nisn" placeholder="Masukkan NISN">
+
+<button class="btn" onclick="cekKelulusan()">
+Lihat Hasil
+</button>
+
+<div id="hasil"></div>
+
+<audio id="musik" autoplay>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+</div>
+
+<script>
+
+const tanggalBuka = new Date("2026-06-02T09:30:00");
+
+const siswa = [
+{name:"ADELIA SEPTIAYU NINGRUM",nisn:"0133561783",status:"Tidak Lulus"},
+{name:"AFNAN ALBY PRATAMA",nisn:"3140830398",status:"Lulus"},
+{name:"ALFAN NUR KHAFID",nisn:"3130814684",status:"Tidak Lulus"},
+{name:"ALIF MUKOLIFAH",nisn:"0138164293",status:"Tidak Lulus"},
+{name:"ALIFCIEA PUTRI ERLANGGA",nisn:"0134975361",status:"Lulus"},
+{name:"ASTRIN ADHELA SEPTIANI",nisn:"3147544198",status:"Lulus"},
+{name:"AZZAHRA CANTIKA MAULA",nisn:"3142141726",status:"Lulus"},
+{name:"BIMA BEKTI PRATAMA",nisn:"3137034088",status:"Lulus"},
+{name:"CANIA WINDU NATASYA",nisn:"3146024922",status:"Lulus"},
+{name:"FAQIH AFKAR ADANI",nisn:"0134603917",status:"Lulus"},
+{name:"FIKANZA SYAKILA RAYA",nisn:"0149862666",status:"Lulus"},
+{name:"HUMAIRA EISHA PUTRI",nisn:"0131711112",status:"Lulus"},
+{name:"INTAN AULIA AZZAHRA",nisn:"0141190809",status:"Lulus"},
+{name:"KAISYA ALIATUSSALISA PUTRI",nisn:"3136626687",status:"Lulus"},
+{name:"KEISYA FASILA HUSNA",nisn:"0131346820",status:"Lulus"},
+{name:"LUKI WAHYU SASONGKO",nisn:"0137538816",status:"Tidak Lulus"},
+{name:"LUTHFIATUL AZIZAH",nisn:"0134498969",status:"Lulus"},
+{name:"M. HAFIDZ EL KAMIL",nisn:"0133269604",status:"Lulus"},
+{name:"MEILY FAHIRA KRISTI",nisn:"0132439255",status:"Lulus"},
+{name:"NIKE NIZWA SALSABILLA",nisn:"3136688381",status:"Lulus"},
+{name:"NIKO ADITYA MAULANA",nisn:"3133842476",status:"Lulus"},
+{name:"RAYHAN AHMAD AFATOUR",nisn:"0134052590",status:"Lulus"},
+{name:"REISHA FATMA RESTYANA",nisn:"0149000999",status:"Lulus"},
+{name:"REVA REKA ADITYA",nisn:"0122633844",status:"Lulus"},
+{name:"REVI REZA ADITYA",nisn:"0121299202",status:"Lulus"},
+{name:"RIDHO FERDIYANSA",nisn:"0133750975",status:"Lulus"},
+{name:"SEPTIA BAROATUS SA'DIAH",nisn:"0136668130",status:"Lulus"},
+{name:"VAYA MAULYDA KANZA",nisn:"3147292819",status:"Lulus"},
+{name:"ZIDAN AUFAN AL-FAQIH",nisn:"0134212756",status:"Lulus"}
+];
+
+function showCheckPage(){
+document.getElementById('homePage').classList.add('hidden');
+document.getElementById('checkPage').classList.remove('hidden');
+}
+
+function cekKelulusan(){
+
+let input = document.getElementById("nisn").value.trim();
+let hasil = document.getElementById("hasil");
+
+if(input.toUpperCase() === "ADMIN"){
+
+let html = `
+<div class="result">
+<h3>DATA SELURUH SISWA</h3>
+<table>
+<tr>
+<th>Nama</th>
+<th>NISN</th>
+<th>Status</th>
+</tr>
+`;
+
+siswa.forEach(s=>{
+html += `
+<tr>
+<td>${s.name}</td>
+<td>${s.nisn}</td>
+<td>${s.status}</td>
+</tr>`;
+});
+
+html += "</table></div>";
+hasil.innerHTML = html;
+return;
+}
+
+if(input.toUpperCase().startsWith("ADMIN ")){
+
+let nisnAdmin = input.split(" ")[1];
+
+let data = siswa.find(x=>x.nisn===nisnAdmin);
+
+if(data){
+
+hasil.innerHTML=`
+<div class="result">
+<h3>MODE ADMIN</h3>
+<p><b>Nama :</b> ${data.name}</p>
+<p><b>NISN :</b> ${data.nisn}</p>
+<p><b>Status :</b> ${data.status}</p>
+</div>
+`;
+}else{
+hasil.innerHTML=`
+<div class="result">
+<h3>NISN Tidak ditemukan</h3>
+<p>Harap cek kembali NISN Anda.</p>
+</div>
+`;
+}
+return;
+}
+
+let sekarang = new Date();
+
+if(sekarang < tanggalBuka){
+
+hasil.innerHTML=`
+<div class="result">
+<h3>Pengumuman Kelulusan Belum Dimulai</h3>
+<p>Harap cek sesuai waktu yang telah ditentukan.</p>
+</div>
+`;
+return;
+}
+
+let data = siswa.find(x=>x.nisn===input);
+
+if(!data){
+
+hasil.innerHTML=`
+<div class="result">
+<h3>NISN Tidak ditemukan</h3>
+<p>Harap cek kembali NISN Anda.</p>
+</div>
+`;
+return;
+}
+
+hasil.innerHTML=`
+<div class="result">
+<h2>HASIL KELULUSAN</h2>
+<p><b>Nama :</b> ${data.name}</p>
+<p><b>NISN :</b> ${data.nisn}</p>
+<p><b>Status :</b>
+<span class="${data.status=='Lulus'?'status-lulus':'status-tidak'}">
+${data.status}
+</span>
+</p>
+</div>
+`;
+
+if(data.status=="Lulus"){
+document.getElementById("musik").play();
+
+confetti({
+particleCount:300,
+spread:180,
+origin:{y:0.6}
+});
+}
+
+}
+
+function updateCountdown(){
+
+let now = new Date();
+let diff = tanggalBuka - now;
+
+if(diff <=0){
+document.getElementById("countdown").innerHTML=
+"Pengumuman Kelulusan Sudah Dibuka";
+return;
+}
+
+let d = Math.floor(diff/(1000*60*60*24));
+let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let m = Math.floor((diff%(1000*60*60))/(1000*60));
+let s = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+`Hitung Mundur Pengumuman:<br>${d} Hari ${h} Jam ${m} Menit ${s} Detik`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+</script>
+
+</body>
+</html>
